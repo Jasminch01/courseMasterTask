@@ -1,10 +1,17 @@
+import mongoose from "mongoose";
 import app from "./app";
+import config from "./app/config";
 
-const port = 5000;
+const PORT = config.port;
 async function main() {
-  app.listen(port, () => {
-    console.log(`server is online on port ${port}`);
-  });
+  try {
+    mongoose.connect(config.dburi as string);
+    app.listen(PORT, () => {
+      console.log(`server is online on port ${PORT}`);
+    });
+  } catch (error) {
+    console.log(error);
+  }
 }
 
 main();
